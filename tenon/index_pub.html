@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#12121f" name="theme-color"/>
+<meta name="description" content="TENON generates 3D shapes and their parts from a single image or a partial point cloud. Explore part decompositions and compare benchmark results."/>
+<title>TENON — Project Website</title><link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="assets/midnight.css" rel="stylesheet"/>
+<link href="assets/method.css" rel="stylesheet"/>
+<link href="assets/robotics.css" rel="stylesheet"/>
+<link href="assets/benchmarks.css" rel="stylesheet"/>
+
+<link href="assets/video-edition.css" rel="stylesheet"/><link href="assets/public/granularity.css" rel="stylesheet"/></head><body>
+<a class="skip-link" href="#book">Skip to assembly book</a>
+<header class="site-header"><a class="wordmark" href="#top">TENON<span></span></a><nav aria-label="Page sections"><a href="#book">Assembly book</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#benchmarks">Benchmarks</a><a href="#robotics">Robotics</a></nav></header>
+<main id="top">
+<section aria-labelledby="paper-title" class="hero"><h1 id="paper-title"><span class="hero-name"><span class="sr-only">TENON</span><img alt="" aria-hidden="true" class="tenon-logo" height="137" src="assets/tenon-puzzle-fit.svg?v=4dcefa2bc3c2" width="709"/></span><span class="hero-title">Structured Co-Latents for Compositional 3D Generation</span></h1>
+<div class="authors" aria-label="Authors">
+  <a href="https://weihanluo.ca/">Weihan Luo</a>
+  <a href="https://github.com/Yubel426">Xiaoqian Liang</a>
+  <a href="https://sibowu.com/">Sibo Wu</a>
+  <a href="https://gaohchen.github.io/">Huachen Gao</a>
+  <a href="https://apchenstu.github.io/">Anpei Chen</a>
+</div>
+<p style="margin: 0.5em 0 0">Westlake University</p>
+<div class="project-resources" role="group" aria-label="Project resources">
+  <button type="button" disabled>
+    <svg aria-hidden="true" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 7h1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11.5M7 14h6m-6 3h6m0-10h.5m-.5 3h.5M7 7h3v3H7V7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+    <span>Paper<small>(coming soon!)</small></span>
+  </button>
+  <button type="button" disabled>
+    <svg aria-hidden="true" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z" fill-rule="evenodd"></path>
+</svg>
+    <span>Code<small>(coming soon!)</small></span>
+  </button>
+  <button type="button" disabled>
+    <svg aria-hidden="true" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+    <span>Model weights<small>(coming soon!)</small></span>
+  </button>
+</div>
+</section>
+<section aria-label="Assembly book video examples" class="book-section" id="book">
+<div class="book-heading"><div><span class="small-rule"></span><h2>The assembly book</h2></div><div class="contents-wrapper"><button aria-controls="contents-list" aria-expanded="false" id="contents-button" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 18 18"><path d="M3 4h12M3 9h12M3 14h12"></path></svg> Contents</button><ul aria-label="Assembly book examples" hidden="" id="contents-list"></ul></div></div>
+<div class="book-edge"><div aria-busy="false" class="assembly-book" id="assembly-book">
+<section aria-labelledby="asset-title" class="book-page left-page">
+<div class="asset-heading"><p class="chapter-label"><span id="chapter-number">01</span><span class="chapter-line"></span><span id="input-category">MESH</span></p><h3 id="asset-title">Centurion Mech</h3></div>
+<figure class="input-card"><img alt="Centurion Mech input mesh" id="input-image" src="assets/images/centurion-input.webp"/><figcaption id="input-label">Input mesh</figcaption></figure>
+<div id="inventory-home"><details aria-label="Part inventory for the current video chapter" class="inventory" id="inventory" open=""><summary>Part inventory <span id="inventory-count">17 parts</span></summary><div aria-label="Saved part thumbnails" class="part-list" id="part-list" role="group"></div></details></div>
+<div class="folio left-folio"><span id="left-page-number">01</span></div>
+</section>
+<section aria-label="Recorded assembly example" class="book-page right-page">
+<div class="viewport" id="viewport"><video aria-label="Assembly example: appearance and part granularities" controls="" id="book-video" muted="" playsinline="" preload="metadata"></video></div>
+<div class="reader-controls"><fieldset class="part-count"><legend><span id="granularity-label">Granularity</span><output id="depth-label">Textured</output></legend><div class="granularity-control" id="granularity-control">
+<input id="depth-slider" class="granularity-slider" type="range" min="0" step="1" value="0" aria-labelledby="granularity-label"/>
+<div id="depth-stops" class="granularity-stops" aria-hidden="true"></div>
+</div></fieldset></div>
+<div id="mobile-inventory-slot"></div><div class="folio right-folio"><span id="right-page-number">02</span></div>
+</section>
+</div></div>
+<div class="book-navigation"><button aria-label="Previous example" class="book-page-arrow" disabled="" id="previous-page" title="Previous example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button><div class="reading-position"><span id="example-position">EXAMPLE 01 / 13</span><span id="reading-title">Centurion Mech</span><div aria-label="Jump to example" id="page-dots"></div></div><button aria-label="Next example" class="book-page-arrow" id="next-page" title="Next example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button></div>
+<p aria-live="polite" class="sr-only" id="status" role="status"></p>
+</section>
+<section aria-labelledby="abstract-title" class="abstract-section" id="abstract"><h2 id="abstract-title">ABSTRACT</h2><p id="abstract-text">Modern 3D generative models synthesize high-fidelity shapes but typically produce monolithic meshes without explicit part structure. We present TENON, which generates 3D assets with separate parts from a single image or a partial point cloud. Our method uses a structured co-latent representation that jointly encodes geometry and part membership. The decoder reconstructs geometry and predicts a continuous part embedding at each active voxel. An intra-object contrastive objective supervises the embeddings independently of how the parts are numbered. Conditional flow models learn to generate this co-latent from the input observation. Clustering the embeddings partitions the generated surface into parts, allowing the decomposition granularity to be chosen afterward without regenerating the geometry. On our two main benchmarks, our method achieves higher segmentation accuracy than the class-agnostic segmenters and generates more faithful shapes and parts from a single image than the evaluated 3D part generators.</p></section>
+<section aria-labelledby="method-title" class="method-section" id="method">
+<header class="method-heading"><p class="method-eyebrow">THE METHOD</p><h2 id="method-title">A shared representation for geometry and parts</h2><p>Given a single image or a partial point cloud, TENON generates a 3D surface together with part embeddings. Clustering those embeddings lets us divide the same surface into coarser or finer parts.</p></header>
+<figure aria-label="Interactive TENON pipeline" class="method-figure" id="method-figure">
+<div class="method-toolbar"><div class="method-condition"><span>Condition on</span><div aria-label="Pipeline input" class="method-segmented" role="group"><button aria-pressed="true" data-method-input="image" type="button">Image</button><button aria-pressed="false" data-method-input="points" type="button">Partial point cloud</button></div></div></div>
+<div class="pipeline-layout" id="pipeline-layout">
+<svg aria-hidden="true" class="pipeline-wires" id="pipeline-wires"><g id="method-connections"></g></svg>
+<div class="pipeline-node pipeline-observation" data-method-node="0"><button class="pipeline-stage-label" data-method-stage="0" type="button">Observation</button><div class="method-observation-image"><img alt="Toaster example from the paper" height="640" id="method-input-image" loading="lazy" src="assets/method/input-image.webp" width="640"/></div><div class="method-encoder" id="method-encoder-port"><span>Frozen encoder</span><strong id="method-encoder-name">DINOv3</strong><small id="method-token-name">Image patch tokens</small></div></div>
+<div class="pipeline-node pipeline-generation" data-method-node="1"><button class="pipeline-stage-label" data-method-stage="1" type="button">Generation</button><button class="method-flow-module" data-method-stage="1" id="method-flow-port" type="button"><span class="method-module-kicker">CONDITIONAL FLOWS</span><span aria-hidden="true" class="method-flow-noise"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>Sparse structure</strong><span aria-hidden="true" class="method-flow-link"></span><strong>Co-latent features</strong><small>Shared across all parts</small></button></div>
+<div class="pipeline-node pipeline-latent" data-method-node="2"><button class="pipeline-stage-label" data-method-stage="2" type="button">Structured co-latent <em>z</em></button><div class="method-latent-view method-webgl-view" id="method-latent-host"><img alt="Saved sparse co-latent illustration" id="method-latent-canvas" src="assets/method/latent.webp?v=0101ac8f97a1"/><span class="method-model-loading">Loading illustration…</span></div></div>
+<div class="pipeline-node pipeline-decoder" data-method-node="3"><button class="pipeline-stage-label" data-method-stage="3" type="button">Shared decoder</button><div class="method-heads"><button aria-pressed="false" class="method-head" data-method-head="geometry" id="method-geometry-head" type="button"><span>Geometry</span><strong>head</strong><small>Surface shape</small></button><button aria-pressed="false" class="method-head" data-method-head="embedding" id="method-embedding-head" type="button"><span>Part embedding</span><strong>head</strong><small>Membership features</small></button></div></div>
+<div class="pipeline-node pipeline-readout" data-method-node="4"><button class="pipeline-stage-label" data-method-stage="4" type="button">Decode, then partition</button><div class="method-output-view method-webgl-view" id="method-output-host"><img alt="Saved geometry and part-feature illustration" id="method-output-canvas" src="assets/method/features.webp"/><span class="method-output-label method-geometry-label">Geometry</span><span class="method-output-label method-embedding-label" id="method-output-label">Part embeddings · PCA</span><span class="method-output-divider"></span><span class="method-model-loading">Loading illustration…</span></div><div aria-label="Part head visualization" class="method-segmented method-output-modes" role="group"><button aria-pressed="true" data-method-output="features" type="button">Embedding field</button><button aria-pressed="false" data-method-output="parts" type="button">Partition</button></div><div class="method-k-controls"><span>Choose <em>K</em></span><div aria-label="Illustration part count" role="group"><button aria-pressed="false" data-method-k="3" type="button">3</button><button aria-pressed="false" data-method-k="5" type="button">5</button><button aria-pressed="true" data-method-k="8" type="button">8</button></div></div><p class="method-data-caption" id="method-geometry-invariant">Same geometry at every K</p></div>
+</div>
+<div aria-atomic="true" aria-live="polite" class="method-inspector"><div><span id="method-detail-kicker">STRUCTURED CO-LATENT</span><h3 id="method-detail-title"></h3></div><p id="method-detail-copy">The sparse co-latent jointly encodes geometry and part membership. Feature colors are a PCA visualization, rather than semantic part labels.</p></div>
+<div aria-label="Explore pipeline stages" class="method-step-navigation" role="group"><button aria-pressed="false" data-method-stage="0" type="button">Observation</button><button aria-pressed="false" data-method-stage="1" type="button">Generation</button><button aria-pressed="true" data-method-stage="2" type="button">Co-latent</button><button aria-pressed="false" data-method-stage="3" type="button">Decoding</button><button aria-pressed="false" data-method-stage="4" type="button">Partitioning</button></div>
+</figure>
+<div class="method-summary"><p>We learn the structured co-latent by extending TRELLIS.2’s shape VAE with a part-embedding head. A shared decoder reconstructs geometry and predicts a continuous membership embedding at each active voxel.</p><p>Training combines geometry reconstruction with an intra-object contrastive objective: embeddings from the same part become similar, while different parts are separated. Supervision depends on membership rather than arbitrary part numbering.</p><p>Image- or point-cloud-conditioned flow models learn to generate this representation. Spatially constrained Ward clustering extracts parts after decoding, so the same geometry and embeddings support coarser or finer decompositions without regenerating the shape.</p></div>
+</section>
+<section aria-labelledby="bench-title" class="bench-section" id="benchmarks">
+<header class="bench-heading"><p class="bench-eyebrow">THE BENCHMARKS</p><h2 id="bench-title">Segmentation and generation results</h2><p>Evaluate part structure on existing meshes, then compare complete assets generated from the same image. Explore the scores and watch synchronized comparisons.</p></header>
+<div aria-label="Benchmark task" class="bench-tabs" role="tablist"><button aria-controls="bench-panel" aria-selected="true" data-bench-task="vae" id="bench-tab-vae" role="tab" type="button">Mesh segmentation · VAE</button><button aria-controls="bench-panel" aria-selected="false" data-bench-task="generation" id="bench-tab-generation" role="tab" tabindex="-1" type="button">Image to parts</button></div>
+<div aria-labelledby="bench-tab-vae" id="bench-panel" role="tabpanel">
+<div class="bench-numbers">
+<div class="bench-numbers-toolbar"><div aria-label="Reported evaluation setting" class="bench-segmented" id="bench-settings" role="group"></div></div>
+<div aria-label="Methods" class="bench-legend" id="bench-legend"></div>
+<div aria-label="Quantitative comparison" class="bench-charts" id="bench-charts"></div>
+<div class="bench-number-source"><a download="" href="assets/benchmarks/vae-results.csv" id="bench-download">Download full task CSV</a></div>
+<details class="bench-tables"><summary>Full result tables</summary><p>All settings and datasets for this task. Bold marks the best result; an underline marks second best. Tables and CSV contain the full task, independently of the chart filters.</p><div id="bench-table-body"></div></details>
+</div>
+<div class="bench-examples-heading" id="bench-example-browser"><div><h3>Qualitative comparisons</h3><p hidden="" id="bench-example-protocol"></p></div><span hidden id="bench-example-dataset"></span></div>
+<div aria-label="Comparison video dataset" class="bench-example-filters" id="bench-example-filter" role="group"></div>
+<div class="bench-example-strip"><button aria-controls="bench-examples" aria-label="Previous benchmark examples" class="bench-strip-arrow" disabled="" id="bench-examples-previous" type="button"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m12 4-6 6 6 6"></path></svg></button><div aria-label="Choose a benchmark example" class="bench-examples" id="bench-examples" role="group"></div><button aria-controls="bench-examples" aria-label="More benchmark examples" class="bench-strip-arrow" id="bench-examples-next" type="button"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m8 4 6 6-6 6"></path></svg></button></div>
+<div aria-busy="false" class="bench-viewer" id="bench-viewer">
+<div class="bench-viewer-toolbar"><div class="bench-viewer-context"><button aria-controls="bench-reference-dialog" aria-haspopup="dialog" class="bench-reference" hidden="" id="bench-reference" title="Enlarge input image" type="button"><img alt="" height="76" id="bench-reference-thumb" width="76"/><span>Input image <svg aria-hidden="true" height="12" viewbox="0 0 16 16" width="12"><circle cx="6.5" cy="6.5" fill="none" r="4" stroke="currentColor" stroke-width="1.4"></circle><path d="m9.5 9.5 4 4M6.5 4.5v4m-2-2h4" stroke="currentColor" stroke-width="1.4"></path></svg></span></button><div class="bench-viewer-heading"><h4 id="bench-viewer-title">Fan</h4></div></div><div class="bench-toolbar-actions"><button id="bench-reset" type="button">Restart video</button><button id="bench-expand" type="button">Full screen</button></div></div>
+<div class="bench-video-frame"><video aria-label="Synchronized benchmark comparison" controls="" id="bench-video" muted="" playsinline="" preload="none"></video></div>
+<div class="bench-viewer-controls"><div class="bench-video-chapters"><button data-video-jump="0" type="button">Assembled</button><button data-video-jump="4" type="button">Exploded</button></div></div>
+</div>
+<dialog aria-labelledby="bench-reference-title" class="bench-reference-dialog" id="bench-reference-dialog"><div class="bench-reference-dialog-heading"><h3 id="bench-reference-title">Input image</h3><button id="bench-reference-close" type="button">Close</button></div><figure><img alt="" id="bench-reference-full"/><figcaption id="bench-reference-caption"></figcaption></figure></dialog>
+<p class="bench-display-note" hidden="" id="bench-display-note"></p>
+</div>
+<p aria-live="polite" class="sr-only" id="bench-status" role="status"></p>
+</section>
+<section aria-labelledby="robotics-title" class="robotics-section" id="robotics">
+<header class="robotics-heading"><p class="robotics-eyebrow">PARTS IN ACTION</p><h2 id="robotics-title">From partial scans to interaction.</h2><p>Complete, decomposable assets generated from partial point clouds, brought into MuJoCo. Watch a mobile manipulator lift lids, open doors, and pull out a drawer.</p></header>
+<div class="robotics-viewer" id="robotics-viewer">
+<div class="robotics-viewer-top"><span>MuJoCo simulation</span><span aria-label="Playback speed: 2 times" class="robot-playback-rate">2× playback</span></div>
+<div class="robotics-player-grid">
+<div class="robotics-screen"><video aria-label="Recorded MuJoCo simulation of a mobile manipulator interacting with generated parts" controls="" controlslist="noplaybackrate" id="robot-video" muted="" playsinline="" poster="assets/robotics/poster.webp" preload="metadata" src="assets/media/robotics.mp4">Your browser does not support embedded video. <a href="assets/media/robotics.mp4">Open the interaction video</a>.</video>
+</div>
+</div>
+</div>
+<div class="robotics-assets-heading"><h3>The generated assets</h3></div>
+<div class="robotics-assets" id="robot-assets"></div>
+<p class="robotics-caption">Recorded MuJoCo simulation with textured surfaces. The inset shows the active object’s input point cloud. Joints, masses, and collision hulls are supplied during simulation setup; the robot follows scripted motions. The generated components move through contact or suction at passive joints. Geometry and parts use the partial point cloud; a separate RGB-conditioned TRELLIS.2 pass supplies appearance.</p>
+</section>
+</main><footer class="site-footer"><span>TENON</span></footer>
+
+
+
+
+<script defer="" src="assets/data.js"></script><script defer="" src="assets/public/book.js"></script><script defer="" src="assets/public/method.js"></script><script defer="" src="assets/public/vae-order.js"></script><script defer="" src="assets/public/benchmarks.js"></script><script defer="" src="assets/robotics.js"></script></body></html>

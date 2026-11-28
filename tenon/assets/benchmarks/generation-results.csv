@@ -1,0 +1,31 @@
+task,dataset,setting,method,metric,value,better
+generation,406 test assets,whole,PartCrafter,CD,0.1110,lower
+generation,406 test assets,whole,PartCrafter,F1@0.1,0.8103,higher
+generation,406 test assets,whole,PartCrafter,F1@0.05,0.5812,higher
+generation,406 test assets,parts,PartCrafter,CD,0.3607,lower
+generation,406 test assets,parts,PartCrafter,F1@0.1,0.3579,higher
+generation,406 test assets,parts,PartCrafter,F1@0.05,0.2061,higher
+generation,406 test assets,whole,PartPacker,CD,0.0693,lower
+generation,406 test assets,whole,PartPacker,F1@0.1,0.9206,higher
+generation,406 test assets,whole,PartPacker,F1@0.05,0.7659,higher
+generation,406 test assets,parts,PartPacker,CD,0.2608,lower
+generation,406 test assets,parts,PartPacker,F1@0.1,0.2854,higher
+generation,406 test assets,parts,PartPacker,F1@0.05,0.2042,higher
+generation,406 test assets,whole,OmniPart,CD,0.0839,lower
+generation,406 test assets,whole,OmniPart,F1@0.1,0.8866,higher
+generation,406 test assets,whole,OmniPart,F1@0.05,0.7185,higher
+generation,406 test assets,parts,OmniPart,CD,0.2420,lower
+generation,406 test assets,parts,OmniPart,F1@0.1,0.3658,higher
+generation,406 test assets,parts,OmniPart,F1@0.05,0.2533,higher
+generation,406 test assets,whole,TRELLIS.2 + PartField,CD,0.0508,lower
+generation,406 test assets,whole,TRELLIS.2 + PartField,F1@0.1,0.9534,higher
+generation,406 test assets,whole,TRELLIS.2 + PartField,F1@0.05,0.8653,higher
+generation,406 test assets,parts,TRELLIS.2 + PartField,CD,0.2789,lower
+generation,406 test assets,parts,TRELLIS.2 + PartField,F1@0.1,0.5636,higher
+generation,406 test assets,parts,TRELLIS.2 + PartField,F1@0.05,0.4379,higher
+generation,406 test assets,whole,TENON,CD,0.0463,lower
+generation,406 test assets,whole,TENON,F1@0.1,0.9654,higher
+generation,406 test assets,whole,TENON,F1@0.05,0.8850,higher
+generation,406 test assets,parts,TENON,CD,0.2363,lower
+generation,406 test assets,parts,TENON,F1@0.1,0.6327,higher
+generation,406 test assets,parts,TENON,F1@0.05,0.5150,higher
