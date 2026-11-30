@@ -106,7 +106,6 @@ function show(a,autoplay=!reduced){
  $('bench-display-note').textContent=a.readout_note||'';$('bench-display-note').hidden=!a.readout_note;
  const reference=$('bench-reference');reference.hidden=task!=='generation';if(task==='generation'){$('bench-reference-thumb').src=base+a.input;reference.setAttribute('aria-label','Enlarge input image for '+a.name);}
  selectExampleCard();if(autoplay&&inView&&!document.hidden&&!dialog.open)video.play().catch(()=>{});
- try{const url=new URL(location);url.searchParams.set('bench',task);url.searchParams.set('bench-example',a.id);history.replaceState(null,'',url);}catch{}
 }
 function selectTask(next){
  task=next;exampleDataset='all';document.querySelectorAll('[data-bench-task]').forEach(b=>{const on=b.dataset.benchTask===task;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});$('bench-panel').setAttribute('aria-labelledby','bench-tab-'+task);renderSettings();renderCharts();filters();renderExamples(availableExamples());show(catalog.examples[task].find(a=>a.id===saved[task])||catalog.examples[task][0]);

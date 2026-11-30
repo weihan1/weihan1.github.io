@@ -96,7 +96,7 @@ function show(next,autoplay=!reduced){
  setStops(a.cuts.length);
  $('page-dots').replaceChildren(...assets.map((entry,i)=>{const b=document.createElement('button');b.type='button';b.className='page-dot';b.setAttribute('aria-label',entry.name);b.setAttribute('aria-current',String(i===index));b.onclick=()=>turn(i);return b;}));
  $('contents-list').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
- phase();navigation();play(autoplay);if(!changing)queueWarm();try{const u=new URL(location);u.searchParams.set('example',a.id);history.replaceState(null,'',u);}catch{}
+ phase();navigation();play(autoplay);if(!changing)queueWarm();
 }
 function copyPaper(source){
  const copy=source.cloneNode(true);copy.querySelectorAll('[data-video-book-turn]').forEach(el=>el.remove());
