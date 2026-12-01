@@ -90,9 +90,9 @@ function finishSeek(){
 for(const event of ['change','pointerup','pointercancel','blur'])slider.addEventListener(event,finishSeek);
 function show(next,autoplay=!reduced){
  index=next;const a=assets[index];currentK=null;useVideo(prepare(next).video);video.pause();if(video.currentTime>0)video.currentTime=0;
- $('asset-title').textContent=a.name;$('reading-title').textContent=a.name;$('input-category').textContent=a.category.toUpperCase();$('chapter-number').textContent=two(index+1);
+ $('asset-title').textContent=a.name;
  $('input-image').src=a.input_image;$('input-image').alt=a.name+': '+a.input_label;$('input-label').textContent=a.input_label;
- $('example-position').textContent=`EXAMPLE ${two(index+1)} / ${assets.length}`;$('left-page-number').textContent=two(index*2+1);$('right-page-number').textContent=two(index*2+2);
+ $('left-page-number').textContent=two(index*2+1);$('right-page-number').textContent=two(index*2+2);
  setStops(a.cuts.length);
  $('page-dots').replaceChildren(...assets.map((entry,i)=>{const b=document.createElement('button');b.type='button';b.className='page-dot';b.setAttribute('aria-label',entry.name);b.setAttribute('aria-current',String(i===index));b.onclick=()=>turn(i);return b;}));
  $('contents-list').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));

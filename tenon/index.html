@@ -61,7 +61,7 @@
 <div class="book-heading"><div><span class="small-rule"></span><h2>The assembly book</h2></div><div class="contents-wrapper"><button aria-controls="contents-list" aria-expanded="false" id="contents-button" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 18 18"><path d="M3 4h12M3 9h12M3 14h12"></path></svg> Contents</button><ul aria-label="Assembly book examples" hidden="" id="contents-list"></ul></div></div>
 <div class="book-edge"><div aria-busy="false" class="assembly-book" id="assembly-book">
 <section aria-labelledby="asset-title" class="book-page left-page">
-<div class="asset-heading"><p class="chapter-label"><span id="chapter-number">01</span><span class="chapter-line"></span><span id="input-category">MESH</span></p><h3 id="asset-title">Centurion Mech</h3></div>
+<div class="asset-heading"><h3 id="asset-title">Centurion Mech</h3></div>
 <figure class="input-card"><img alt="Centurion Mech input mesh" id="input-image" src="assets/images/centurion-input.webp"/><figcaption id="input-label">Input mesh</figcaption></figure>
 <div id="inventory-home"><details aria-label="Part inventory for the current video chapter" class="inventory" id="inventory" open=""><summary>Part inventory <span id="inventory-count">17 parts</span></summary><div aria-label="Saved part thumbnails" class="part-list" id="part-list" role="group"></div></details></div>
 <div class="folio left-folio"><span id="left-page-number">01</span></div>
@@ -75,7 +75,7 @@
 <div id="mobile-inventory-slot"></div><div class="folio right-folio"><span id="right-page-number">02</span></div>
 </section>
 </div></div>
-<div class="book-navigation"><button aria-label="Previous example" class="book-page-arrow" disabled="" id="previous-page" title="Previous example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button><div class="reading-position"><span id="example-position">EXAMPLE 01 / 13</span><span id="reading-title">Centurion Mech</span><div aria-label="Jump to example" id="page-dots"></div></div><button aria-label="Next example" class="book-page-arrow" id="next-page" title="Next example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button></div>
+<div class="book-navigation"><button aria-label="Previous example" class="book-page-arrow" disabled="" id="previous-page" title="Previous example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button><div class="reading-position"><div aria-label="Jump to example" id="page-dots"></div></div><button aria-label="Next example" class="book-page-arrow" id="next-page" title="Next example" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button></div>
 <p aria-live="polite" class="sr-only" id="status" role="status"></p>
 </section>
 <section aria-labelledby="abstract-title" class="abstract-section" id="abstract"><h2 id="abstract-title">ABSTRACT</h2><p id="abstract-text">Modern 3D generative models synthesize high-fidelity shapes but typically produce monolithic meshes without explicit part structure. We present TENON, which generates 3D assets with separate parts from a single image or a partial point cloud. Our method uses a structured co-latent representation that jointly encodes geometry and part membership. The decoder reconstructs geometry and predicts a continuous part embedding at each active voxel. An intra-object contrastive objective supervises the embeddings independently of how the parts are numbered. Conditional flow models learn to generate this co-latent from the input observation. Clustering the embeddings partitions the generated surface into parts, allowing the decomposition granularity to be chosen afterward without regenerating the geometry. On our two main benchmarks, our method achieves higher segmentation accuracy than the class-agnostic segmenters and generates more faithful shapes and parts from a single image than the evaluated 3D part generators.</p></section>
@@ -95,8 +95,7 @@
 <div class="bench-number-source"><a download="" href="assets/benchmarks/vae-results.csv" id="bench-download">Download full task CSV</a></div>
 <details class="bench-tables"><summary>Full result tables</summary><p>All settings and datasets for this task. Bold marks the best result; an underline marks second best. Tables and CSV contain the full task, independently of the chart filters.</p><div id="bench-table-body"></div></details>
 </div>
-<div class="bench-examples-heading" id="bench-example-browser"><div><h3>Qualitative comparisons</h3><p hidden="" id="bench-example-protocol"></p></div><span hidden id="bench-example-dataset"></span></div>
-<div aria-label="Comparison video dataset" class="bench-example-filters" id="bench-example-filter" role="group"></div>
+<div class="bench-examples-heading" id="bench-example-browser"><div><h3>Qualitative comparisons</h3><p hidden="" id="bench-example-protocol"></p></div></div>
 <div class="bench-example-strip"><button aria-controls="bench-examples" aria-label="Previous benchmark examples" class="bench-strip-arrow" disabled="" id="bench-examples-previous" type="button"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m12 4-6 6 6 6"></path></svg></button><div aria-label="Choose a benchmark example" class="bench-examples" id="bench-examples" role="group"></div><button aria-controls="bench-examples" aria-label="More benchmark examples" class="bench-strip-arrow" id="bench-examples-next" type="button"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m8 4 6 6-6 6"></path></svg></button></div>
 <div aria-busy="false" class="bench-viewer" id="bench-viewer">
 <div class="bench-viewer-toolbar"><div class="bench-viewer-context"><button aria-controls="bench-reference-dialog" aria-haspopup="dialog" class="bench-reference" hidden="" id="bench-reference" title="Enlarge input image" type="button"><img alt="" height="76" id="bench-reference-thumb" width="76"/><span>Input image <svg aria-hidden="true" height="12" viewbox="0 0 16 16" width="12"><circle cx="6.5" cy="6.5" fill="none" r="4" stroke="currentColor" stroke-width="1.4"></circle><path d="m9.5 9.5 4 4M6.5 4.5v4m-2-2h4" stroke="currentColor" stroke-width="1.4"></path></svg></span></button><div class="bench-viewer-heading"><h4 id="bench-viewer-title">Fan</h4></div></div><div class="bench-toolbar-actions"><button id="bench-reset" type="button">Restart video</button><button id="bench-expand" type="button">Full screen</button></div></div>
@@ -121,9 +120,9 @@
 <div class="robotics-assets" id="robot-assets"></div>
 <p class="robotics-caption">Recorded MuJoCo simulation with textured surfaces. The inset shows the active object’s input point cloud. Joints, masses, and collision hulls are supplied during simulation setup; the robot follows scripted motions. The generated components move through contact or suction at passive joints. Geometry and parts use the partial point cloud; a separate RGB-conditioned TRELLIS.2 pass supplies appearance.</p>
 </section>
-</main><footer class="site-footer"><span>TENON</span></footer>
+</main>
 
 
 
 
-<script defer="" src="assets/data.js"></script><script defer="" src="assets/public/book.js"></script><script defer="" src="assets/public/vae-order.js"></script><script defer="" src="assets/public/benchmarks.js"></script><script defer="" src="assets/robotics.js"></script></body></html>
+<script defer="" src="assets/data.js"></script><script defer="" src="assets/public/book.js?v=bb994c5264e9"></script><script defer="" src="assets/public/vae-order.js"></script><script defer="" src="assets/public/benchmarks.js?v=c4c67f8bc4cf"></script><script defer="" src="assets/robotics.js"></script></body></html>

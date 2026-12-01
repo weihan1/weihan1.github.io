@@ -2,8 +2,7 @@
 const $=id=>document.getElementById(id),base='assets/benchmarks/',reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const catalog=window.TENON_VIDEO_DATA.benchmarks,numbers=window.TENON_VIDEO_DATA.numbers;
 const methodColors={ours:'#c4a7ed',partfield:'#7dadbf',partsam:'#b9bd83',p3sam:'#c596a4',trellis_partfield:'#7dadbf',partcrafter:'#c693a3',omnipart:'#8cb9a5',partpacker:'#d2ae7f'};
-const datasetNames={physx:'PhysX-Mobility',simready:'SimReady',partobjaverse:'PartObjaverse-Tiny'};
-let task='vae',exampleDataset='all',setting='GT-K',group='parts',asset,inView=false,resumeAfterReference=false;const saved={};
+let task='vae',setting='GT-K',group='parts',asset,inView=false,resumeAfterReference=false;const saved={};
 const node=(tag,classes,text)=>{const el=document.createElement(tag);if(classes)el.className=classes;if(text!==undefined)el.textContent=text;return el;},format=(v,c)=>v.toFixed(c.decimals),video=$('bench-video');
 video.loop=false;
 function rankAt(rows,index,direction){
@@ -18,7 +17,7 @@ function renderCharts(){
   for(const {column,index} of selected){
     const chart=node('article','bench-chart'),name=task==='vae'?table.datasets.find(d=>d.id===column.dataset).name:column.name;
     chart.append(node('h4','',name));
-    const context=task==='vae'?`${column.setting} · face-based mIoU (%) · higher is better`:`${group==='parts'?'Part-level':'Whole-object'} geometry · ${column.direction==='lower'?'lower':'higher'} is better`;
+    const context=task==='vae'?`${column.setting} · mIoU (%) · higher is better`:`${group==='parts'?'Part-level':'Whole-object'} geometry · ${column.direction==='lower'?'lower':'higher'} is better`;
     chart.append(node('p','bench-chart-context',context));const bars=node('div','bench-chart-bars');
     const maximum=task==='vae'?(column.setting==='GT-K'?70:80):column.name.startsWith('F1')?1:Math.ceil(Math.max(...table.rows.map(r=>r.values[index]))*11)/10;
     const minimum=task==='vae'?(column.setting==='Best-K'?(column.dataset==='simready'?40:50):(table.rows.every(row=>row.values[index]>=50)?50:0)):0;
@@ -68,27 +67,23 @@ function renderSettings(){
 }
 
 
-function availableExamples(){return catalog.examples[task].filter(a=>exampleDataset==='all'||a.dataset===exampleDataset);}
-function filters(){
- const host=$('bench-example-filter');host.replaceChildren();
- for(const id of ['all',...new Set(catalog.examples[task].map(a=>a.dataset))]){
-   const count=catalog.examples[task].filter(a=>id==='all'||a.dataset===id).length;
-   const b=node('button','',`${id==='all'?'All examples':datasetNames[id]} · ${count}`);
-   b.type='button';b.dataset.exampleDataset=id;b.setAttribute('aria-pressed',String(id===exampleDataset));
-   b.onclick=()=>{
-     exampleDataset=id;
-     markSelected(host,b);
-     const examples=availableExamples();
-     renderExamples(examples);
-     if(examples.includes(asset))selectExampleCard();
-     else show(examples[0]);
-   };
-   host.append(b);
- }
-}
 function renderExamples(examples){
  const strip=$('bench-examples'),scroll=strip.scrollLeft;strip.replaceChildren();
- for(const a of examples){const b=node('button','bench-example');b.type='button';b.dataset.benchExample=a.id;const im=node('img');im.src=base+a.input;im.alt='';im.width=70;im.height=60;im.loading='lazy';const label=node('span');label.append(node('strong','',a.name),node('small','',datasetNames[a.dataset]+` · GT K=${a.gt_k}`));b.append(im,label);b.onclick=()=>show(a);strip.append(b);}strip.scrollLeft=scroll;
+ for(const example of examples){
+   const button=node('button','bench-example');
+   button.type='button';
+   button.dataset.benchExample=example.id;
+   const thumb=node('img');
+   thumb.src=base+example.input;
+   thumb.alt='';
+   thumb.width=70;
+   thumb.height=60;
+   thumb.loading='lazy';
+   button.append(thumb,node('strong','',example.name));
+   button.onclick=()=>show(example);
+   strip.append(button);
+ }
+ strip.scrollLeft=scroll;
 }
 function selectExampleCard(){
  const strip=$('bench-examples'),selected=strip.querySelector(`[data-bench-example="${CSS.escape(asset.id)}"]`);
@@ -100,7 +95,7 @@ function selectExampleCard(){
 }
 function show(a,autoplay=!reduced){
  asset=a;saved[task]=a.id;const revision=a.video_revision?'?v='+a.video_revision:'';video.pause();video.poster=a.poster+revision;video.src=a.video+revision;video.load();
- $('bench-viewer-title').textContent=a.name;$('bench-example-dataset').textContent=datasetNames[a.dataset];
+ $('bench-viewer-title').textContent=a.name;
  $('bench-example-protocol').hidden=task==='vae';
  $('bench-example-protocol').textContent=task==='generation'?'The same input image conditions all methods. TENON, TRELLIS.2 + PartField and PartCrafter receive GT-K; OmniPart and PartPacker produce their own counts.':'';
  $('bench-display-note').textContent=a.readout_note||'';$('bench-display-note').hidden=!a.readout_note;
@@ -108,7 +103,14 @@ function show(a,autoplay=!reduced){
  selectExampleCard();if(autoplay&&inView&&!document.hidden&&!dialog.open)video.play().catch(()=>{});
 }
 function selectTask(next){
- task=next;exampleDataset='all';document.querySelectorAll('[data-bench-task]').forEach(b=>{const on=b.dataset.benchTask===task;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});$('bench-panel').setAttribute('aria-labelledby','bench-tab-'+task);renderSettings();renderCharts();filters();renderExamples(availableExamples());show(catalog.examples[task].find(a=>a.id===saved[task])||catalog.examples[task][0]);
+ task=next;
+ document.querySelectorAll('[data-bench-task]').forEach(b=>{const on=b.dataset.benchTask===task;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
+ $('bench-panel').setAttribute('aria-labelledby','bench-tab-'+task);
+ renderSettings();
+ renderCharts();
+ const examples=catalog.examples[task];
+ renderExamples(examples);
+ show(examples.find(a=>a.id===saved[task])||examples[0]);
 }
 document.querySelectorAll('[data-bench-task]').forEach(b=>b.onclick=()=>selectTask(b.dataset.benchTask));
 document.querySelectorAll('[data-bench-task]').forEach(b=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?'vae':e.key==='End'?'generation':task==='vae'?'generation':'vae';selectTask(next);document.querySelector(`[data-bench-task=${next}]`).focus();}));
@@ -117,7 +119,7 @@ const arrows=()=>{const n=$('bench-examples');$('bench-examples-previous').disab
 $('bench-reset').onclick=()=>{video.currentTime=0;video.play().catch(()=>{});};$('bench-expand').onclick=()=>{if(video.requestFullscreen)video.requestFullscreen();else video.webkitEnterFullscreen?.();};
 document.querySelectorAll('[data-video-jump]').forEach(b=>b.onclick=()=>{video.currentTime=Number(b.dataset.videoJump);video.play().catch(()=>{});});
 const dialog=$('bench-reference-dialog');$('bench-reference').onclick=()=>{resumeAfterReference=!video.paused;video.pause();$('bench-reference-full').src=base+(asset.reference_image||asset.input);$('bench-reference-full').alt='Shared input image for '+asset.name;$('bench-reference-caption').textContent=asset.name+' · Shared input for all methods';dialog.showModal();};$('bench-reference-close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-function advance(){if(!video.ended||!inView||document.hidden||dialog.open)return;const examples=availableExamples(),index=examples.indexOf(asset);if(examples.length)show(examples[(index+1)%examples.length],true);}
+function advance(){if(!video.ended||!inView||document.hidden||dialog.open)return;const examples=catalog.examples[task],index=examples.indexOf(asset);if(examples.length)show(examples[(index+1)%examples.length],true);}
 video.addEventListener('ended',advance);
 dialog.addEventListener('close',()=>{if(video.ended)advance();else if(resumeAfterReference&&inView&&!document.hidden)video.play().catch(()=>{});resumeAfterReference=false;});
 new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView&&!dialog.open){if(video.ended)advance();else if(!reduced)video.play().catch(()=>{});}else if(!inView)video.pause();},{threshold:.15}).observe(video);
