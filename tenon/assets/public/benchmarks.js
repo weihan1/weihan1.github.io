@@ -95,7 +95,9 @@ function selectExampleCard(){
 }
 function show(a,autoplay=!reduced){
  asset=a;saved[task]=a.id;const revision=a.video_revision?'?v='+a.video_revision:'';video.pause();video.poster=a.poster+revision;video.src=a.video+revision;video.load();
- $('bench-viewer-title').textContent=a.name;
+ const examples=catalog.examples[task];
+ $('gallery-count').textContent=(examples.indexOf(a)+1)+' of '+examples.length;
+ video.setAttribute('aria-label',a.name+' — synchronized benchmark comparison');
  $('bench-example-protocol').hidden=task==='vae';
  $('bench-example-protocol').textContent=task==='generation'?'The same input image conditions all methods. TENON, TRELLIS.2 + PartField and PartCrafter receive GT-K; OmniPart and PartPacker produce their own counts.':'';
  $('bench-display-note').textContent=a.readout_note||'';$('bench-display-note').hidden=!a.readout_note;

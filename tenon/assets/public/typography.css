@@ -96,12 +96,54 @@ body,
 .bench-example {
   flex-basis: clamp(13rem, 23vw, 16rem);
   height: auto;
+  position: relative;
 }
 
 .bench-example strong {
   display: block;
   overflow: visible;
   line-height: 1.35;
+}
+
+#bench-examples .bench-example[aria-pressed="true"] {
+  color: #281934;
+  background: #dbc5ed;
+  border-color: #efdcfc;
+}
+
+#bench-examples .bench-example[aria-pressed="true"] strong {
+  font-weight: bold;
+}
+
+#bench-examples .bench-example[aria-pressed="true"]::before,
+#bench-examples .bench-example[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+#bench-examples .bench-example[aria-pressed="true"]::before {
+  top: 5px;
+  left: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #503663;
+}
+
+#bench-examples .bench-example[aria-pressed="true"]::after {
+  top: 9px;
+  left: 11px;
+  width: 5px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#bench-examples .bench-example[aria-pressed="true"]:focus-visible {
+  outline: 2px solid #503663;
+  outline-offset: -4px;
 }
 
 .robotics-assets {

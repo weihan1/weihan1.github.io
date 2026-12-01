@@ -3,7 +3,7 @@
 .right-page{transform-origin:left center}.viewer-topline{min-height:36px}.video-book-hint{font-size:12px;color:#c2b1d3;letter-spacing:.02em}
 #depth-options{display:flex;gap:5px;flex-wrap:wrap}#depth-options button{padding:8px 12px;border:1px solid #ad95c04d;border-radius:5px;color:#c4b0d8;font-size:12px}#depth-options button[aria-pressed=true]{background:#c5a6e333;color:#f0e0ff;border-color:#c2a5df9c}
 .part-list .part-chip{cursor:default}.part-list .part-chip:hover{transform:none}.inventory summary{cursor:pointer}.video-viewport{min-height:0!important}
-.bench-video-frame{width:100%;background:#20202e;line-height:0}.bench-video-frame video{display:block;width:100%;height:auto;aspect-ratio:1920/1082;object-fit:contain}
+.bench-video-frame{width:100%;background:#20202e;line-height:0}.bench-video-frame video{display:block;width:100%;height:auto;aspect-ratio:auto 1920/1178;object-fit:contain}
 .bench-video-chapters{display:flex;gap:8px}.bench-video-chapters button{padding:9px 15px;border:1px solid #a288bd66;border-radius:5px;color:#d7bee9;font-size:12px}.bench-video-chapters button:hover{background:#baa0db22}
 .method-webgl-view img{width:100%;height:100%;display:block;object-fit:contain}.method-webgl-view{cursor:default}.method-rotate-hint{pointer-events:none}
 .video-book-turn .book-turn-face{background:#292b37;outline:0;box-shadow:0 8px 35px #0005}
