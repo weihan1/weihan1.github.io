@@ -22,14 +22,46 @@
   column-gap: clamp(8px, 2vw, 28px);
 }
 
+.wordmark img {
+  display: block;
+  width: clamp(92px, 10vw, 124px);
+  height: auto;
+}
+
 .site-header nav {
   margin-inline-start: auto;
+  font-size: clamp(14px, 1.4vw, 17px);
+}
+
+.site-header nav a {
+  white-space: nowrap;
 }
 
 .header-lab-logo {
   flex: none;
-  width: clamp(60px, 9vw, 80px);
+  width: clamp(52px, 7vw, 68px);
   height: auto;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-inline: clamp(12px, 4vw, 22px);
+    row-gap: 8px;
+  }
+
+  .site-header .wordmark {
+    justify-self: start;
+  }
+
+  .site-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    justify-content: space-between;
+    gap: 6px;
+  }
 }
 
 .project-resources {
