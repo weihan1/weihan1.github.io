@@ -19,10 +19,14 @@
 
 .site-header {
   padding-block: 10px;
+  column-gap: clamp(8px, 2vw, 28px);
 }
 
-.wordmark::before {
-  content: "";
+.site-header nav {
+  margin-inline-start: auto;
+}
+
+.inception3d-logo {
   flex: none;
   width: 66px;
   height: 49px;
