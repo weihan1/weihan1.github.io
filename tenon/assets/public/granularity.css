@@ -17,6 +17,20 @@
   text-decoration-color: currentColor;
 }
 
+.site-header {
+  padding-block: 10px;
+}
+
+.wordmark::before {
+  content: "";
+  flex: none;
+  width: 66px;
+  height: 49px;
+  background-color: white;
+  /* Use the lower logo's brightness as opacity so its black backing is transparent. */
+  mask: url("../images/inception3d-logos.png") center 95% / 112px auto no-repeat luminance;
+}
+
 .project-resources {
   display: flex;
   justify-content: center;
