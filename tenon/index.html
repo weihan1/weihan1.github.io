@@ -19,7 +19,7 @@
 <link href="assets/robotics.css" rel="stylesheet"/>
 <link href="assets/benchmarks.css" rel="stylesheet"/>
 
-<link href="assets/video-edition.css" rel="stylesheet"/><link href="assets/public/granularity.css?v=method-video-1" rel="stylesheet"/></head><body>
+<link href="assets/video-edition.css" rel="stylesheet"/><link href="assets/public/granularity.css?v=method-video-2" rel="stylesheet"/></head><body>
 <a class="skip-link" href="#book">Skip to assembly book</a>
 <header class="site-header">
   <a class="wordmark" href="#top">TENON<span></span></a>
@@ -79,7 +79,8 @@
 <p aria-live="polite" class="sr-only" id="status" role="status"></p>
 </section>
 <section aria-labelledby="abstract-title" class="abstract-section" id="abstract"><h2 id="abstract-title">ABSTRACT</h2><p id="abstract-text">Modern 3D generative models synthesize high-fidelity shapes but typically produce monolithic meshes without explicit part structure. We present TENON, which generates 3D assets with separate parts from a single image or a partial point cloud. Our method uses a structured co-latent representation that jointly encodes geometry and part membership. The decoder reconstructs geometry and predicts a continuous part embedding at each active voxel. An intra-object contrastive objective supervises the embeddings independently of how the parts are numbered. Conditional flow models learn to generate this co-latent from the input observation. Clustering the embeddings partitions the generated surface into parts, allowing the decomposition granularity to be chosen afterward without regenerating the geometry. On our two main benchmarks, our method achieves higher segmentation accuracy than the class-agnostic segmenters and generates more faithful shapes and parts from a single image than the evaluated 3D part generators.</p></section>
-<section id="method" class="method-section" aria-label="Method">
+<section id="method" class="method-section" aria-labelledby="method-title">
+  <h2 id="method-title">Method</h2>
   <video aria-label="TENON method overview" controls playsinline preload="none" width="1920" height="1080"
          poster="assets/posters/tenon-method.webp" src="assets/media/tenon-method.mp4"></video>
 </section>

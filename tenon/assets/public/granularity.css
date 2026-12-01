@@ -91,6 +91,13 @@
   padding: 0 clamp(17px, 4vw, 52px) 40px;
 }
 
+.method-section h2 {
+  margin: 0 0 24px;
+  font: 400 clamp(35px, 4vw, 46px)/1.15 "Studio Serif", Georgia, serif;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
 .method-section video {
   display: block;
   width: 100%;
