@@ -1,0 +1,133 @@
+/* Shared by both the static page and the labels built by the viewers. */
+:root {
+  --type-label: 0.875rem;
+  --type-body: 1.0625rem;
+  --type-subheading: 1.25rem;
+  --type-heading: clamp(1.625rem, 3vw, 2rem);
+  --type-title: clamp(2rem, 4vw, 2.875rem);
+}
+
+.hero-title,
+.method-section h2,
+.bench-heading h2,
+.robotics-heading h2 {
+  font-size: var(--type-title);
+}
+
+.asset-heading h3,
+.bench-examples-heading h3 {
+  font-size: var(--type-heading);
+}
+
+.hero .authors,
+.book-heading h2,
+.bench-chart h4,
+.bench-viewer-toolbar h4,
+.bench-reference-dialog-heading h3,
+.robotics-assets-heading h3 {
+  font-size: var(--type-subheading);
+}
+
+body,
+.site-header nav,
+.abstract-section p,
+.project-resources button,
+#contents-button,
+#contents-list button,
+.input-card figcaption,
+.inventory summary,
+.bench-tabs button,
+.bench-example strong,
+.bench-tables summary,
+.robotics-heading > p:last-child,
+.robotics-caption,
+.robot-asset-title strong,
+.robot-asset-image > span {
+  font-size: var(--type-body);
+}
+
+.project-resources small,
+.abstract-section h2,
+.inventory summary > span,
+.part-chip,
+.folio > span:last-child,
+.part-count legend,
+#depth-label,
+.granularity-stops,
+.bench-eyebrow,
+.bench-segmented button,
+.bench-legend > span,
+.bench-chart-context,
+.bench-bar-label,
+.bench-bar-label strong,
+.bench-bar-tooltip,
+.bench-chart-axis,
+.bench-number-source a,
+.bench-table,
+.bench-tables > p,
+.bench-examples-heading p,
+.bench-viewer-toolbar button,
+.bench-reference span,
+.bench-reference-dialog-heading button,
+.bench-reference-dialog figcaption,
+.bench-video-chapters button,
+.bench-display-note,
+.robotics-eyebrow,
+.robotics-viewer-top > span,
+.robotics-viewer-top .robot-playback-rate,
+.robot-asset-title small {
+  font-size: var(--type-label);
+}
+
+.input-card {
+  width: min(100%, 15rem);
+  max-width: 100%;
+}
+
+.input-card img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.part-chip span {
+  line-height: 1.3;
+}
+
+.bench-example {
+  flex-basis: clamp(13rem, 23vw, 16rem);
+  height: auto;
+}
+
+.bench-example strong {
+  display: block;
+  overflow: visible;
+  line-height: 1.35;
+}
+
+.robotics-assets {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --type-body: 1rem;
+  }
+
+  .left-page {
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 28vw, 9rem);
+  }
+
+  .input-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header nav {
+    font-size: var(--type-label);
+  }
+
+  .bench-viewer-toolbar button {
+    max-width: none;
+  }
+}
