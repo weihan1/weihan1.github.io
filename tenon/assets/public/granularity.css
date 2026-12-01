@@ -26,13 +26,10 @@
   margin-inline-start: auto;
 }
 
-.inception3d-logo {
+.header-lab-logo {
   flex: none;
-  width: 66px;
-  height: 49px;
-  background-color: white;
-  /* Use the lower logo's brightness as opacity so its black backing is transparent. */
-  mask: url("../images/inception3d-logos.png") center 95% / 112px auto no-repeat luminance;
+  width: clamp(60px, 9vw, 80px);
+  height: auto;
 }
 
 .project-resources {
@@ -88,19 +85,16 @@
   display: none;
 }
 
-.method-heading {
-  max-width: none;
-  container-type: inline-size;
+.method-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(17px, 4vw, 52px) 40px;
 }
 
-.method-heading h2 {
-  font-size: min(48px, 5.5cqi);
-  letter-spacing: -0.025em;
-}
-
-#method-detail-title:empty,
-#method-figure:has(.pipeline-latent.is-active) #method-detail-title {
-  display: none;
+.method-section video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .granularity-control {
