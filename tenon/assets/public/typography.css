@@ -31,7 +31,7 @@
 body,
 .site-header nav,
 .abstract-section p,
-.project-resources button,
+.project-resources :is(a, button),
 #contents-button,
 #contents-list button,
 .input-card figcaption,

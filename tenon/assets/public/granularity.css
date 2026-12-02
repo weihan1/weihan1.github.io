@@ -85,7 +85,7 @@
   margin: 22px auto 0;
 }
 
-.project-resources button {
+.project-resources :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,6 +99,11 @@
   font-size: 15px;
   line-height: 1.25;
   text-align: left;
+  text-decoration: none;
+}
+
+.project-resources a:is(:hover, :focus-visible) {
+  border-color: currentColor;
 }
 
 .project-resources button:disabled {
@@ -113,7 +118,7 @@
 }
 
 @media (max-width: 480px) {
-  .project-resources button {
+  .project-resources :is(a, button) {
     flex-direction: column;
     gap: 5px;
     padding: 8px;
