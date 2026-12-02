@@ -18,8 +18,16 @@
 }
 
 .site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "brand links lab";
   padding-block: 10px;
   column-gap: clamp(8px, 2vw, 28px);
+}
+
+.site-header .wordmark {
+  grid-area: brand;
+  justify-self: start;
 }
 
 .wordmark img {
@@ -29,7 +37,9 @@
 }
 
 .site-header nav {
-  margin-inline-start: auto;
+  grid-area: links;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 30px);
   font-size: clamp(14px, 1.4vw, 17px);
 }
 
@@ -38,29 +48,32 @@
 }
 
 .header-lab-logo {
-  flex: none;
+  grid-area: lab;
+  justify-self: end;
   width: clamp(52px, 7vw, 68px);
   height: auto;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .site-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "brand lab"
+      "links links";
     margin-inline: clamp(12px, 4vw, 22px);
     row-gap: 8px;
   }
 
-  .site-header .wordmark {
-    justify-self: start;
-  }
-
   .site-header nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin: 0;
-    justify-content: space-between;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 6px clamp(6px, 2vw, 15px);
+  }
+}
+
+@media (max-width: 389px) {
+  .site-header nav {
+    justify-self: center;
+    max-width: 16.5rem;
   }
 }
 
