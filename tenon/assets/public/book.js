@@ -3,6 +3,29 @@ const $=id=>document.getElementById(id),data=window.TENON_VIDEO_DATA,assets=data
 const slider = $('depth-slider');
 const stops = $('depth-stops');
 const contentsButton = $('contents-button'), contentsList = $('contents-list');
+const thumbStrip = $('page-dots'), thumbCaption = $('book-thumb-caption');
+let hoveredThumb = null;
+function setThumbCaption(i){
+ if(!thumbCaption)return;
+ const entry=assets[i];
+ if(!entry)return;
+ const counter=document.createTextNode(`${two(i+1)} / ${two(assets.length)}`);
+ const sep1=document.createElement('span');sep1.className='book-thumb-sep';sep1.setAttribute('aria-hidden','true');sep1.textContent='·';
+ const name=document.createElement('strong');name.textContent=entry.name;
+ const sep2=document.createElement('span');sep2.className='book-thumb-sep book-thumb-kind';sep2.setAttribute('aria-hidden','true');sep2.textContent='·';
+ const kind=document.createElement('span');kind.className='book-thumb-kind';kind.textContent=entry.input_label;
+ thumbCaption.replaceChildren(counter,sep1,name,sep2,kind);
+}
+function syncThumbs(scroll=true,instant=false){
+ const buttons=thumbStrip.querySelectorAll('button');
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+ if(hoveredThumb===null)setThumbCaption(index);
+ const active=buttons[index];
+ if(!scroll||!active||thumbStrip.scrollWidth<=thumbStrip.clientWidth+2)return;
+ const pad=8,r=active.getBoundingClientRect(),s=thumbStrip.getBoundingClientRect();
+ const offset=r.left<s.left+pad?r.left-(s.left+pad):r.right>s.right-pad?r.right-(s.right-pad):0;
+ if(offset)thumbStrip.scrollBy({left:offset,behavior:reduced||instant?'instant':'smooth'});
+}
 let resumeAfterSeek=false;
 let video=$('book-video');
 let index=Math.max(0,assets.findIndex(a=>a.id===new URLSearchParams(location.search).get('example'))),changing=false,currentK=null,inView=false;
@@ -94,7 +117,7 @@ function show(next,autoplay=!reduced){
  $('input-image').src=a.input_image;$('input-image').alt=a.name+': '+a.input_label;$('input-label').textContent=a.input_label;
  $('left-page-number').textContent=two(index*2+1);$('right-page-number').textContent=two(index*2+2);
  setStops(a.cuts.length);
- $('page-dots').replaceChildren(...assets.map((entry,i)=>{const b=document.createElement('button');b.type='button';b.className='page-dot';b.setAttribute('aria-label',entry.name);b.setAttribute('aria-current',String(i===index));b.onclick=()=>turn(i);return b;}));
+ syncThumbs();
  $('contents-list').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
  phase();navigation();play(autoplay);if(!changing)queueWarm();
 }
@@ -157,6 +180,31 @@ async function turn(next,forward=next>index,autoplay=!reduced){
   show(next,false);if(transition)await transition.finish();
  }finally{transition?.remove();changing=false;navigation();queueWarm();play(autoplay);}
 }
+thumbStrip.replaceChildren(...assets.map((entry,i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.className='page-dot';
+ b.title=entry.name;
+ b.setAttribute('aria-label',`${entry.name} (${i+1} of ${assets.length})`);
+ b.setAttribute('aria-current',String(i===index));
+ const revision=entry.video_revision?'?v='+entry.video_revision:'';
+ const img=document.createElement('img');
+ img.src=`assets/public/thumbs/book-${entry.id}.webp${revision}`;
+ img.alt='';
+ img.width=256;
+ img.height=192;
+ img.decoding='async';
+ img.onerror=()=>{img.onerror=null;img.src=entry.poster+revision;};
+ b.append(img);
+ b.onclick=()=>turn(i);
+ b.onpointerenter=()=>{hoveredThumb=i;setThumbCaption(i);};
+ b.onfocus=()=>{hoveredThumb=i;setThumbCaption(i);};
+ b.onblur=()=>{hoveredThumb=null;setThumbCaption(index);};
+ return b;
+}));
+thumbStrip.onpointerleave=()=>{hoveredThumb=null;setThumbCaption(index);};
+let lastStripWidth=thumbStrip.clientWidth;
+new ResizeObserver(()=>{const w=thumbStrip.clientWidth;if(w&&w!==lastStripWidth){lastStripWidth=w;syncThumbs(true,true);}}).observe(thumbStrip);
 $('contents-list').replaceChildren(...assets.map((a,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=two(i+1)+' '+a.name;b.onclick=()=>turn(i);li.append(b);return li;}));
 function setContentsOpen(open){
  contentsList.hidden=!open;

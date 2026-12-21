@@ -220,3 +220,187 @@
   color: #f0dfff;
   font-weight: bold;
 }
+
+/* Thumbnail picker replacing the pagination dots under the assembly book. */
+.reading-position {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  padding-top: 18px;
+  gap: 10px;
+}
+
+#page-dots {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  padding: 4px 2px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #817093 #242131;
+}
+
+#page-dots button {
+  position: relative;
+  flex: 1 0 70px;
+  max-width: 96px;
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1.5px solid #927ea04a;
+  border-radius: 7px;
+  background: #292a36;
+  overflow: hidden;
+  opacity: 0.88;
+  transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+}
+
+#page-dots button::before,
+#page-dots button[aria-current="true"]::before {
+  content: none;
+}
+
+#page-dots button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+#page-dots button:hover,
+#page-dots button:focus-visible {
+  opacity: 1;
+  border-color: #c8acf0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #0006;
+}
+
+#page-dots button:hover img,
+#page-dots button:focus-visible img {
+  transform: scale(1.05);
+}
+
+#page-dots button[aria-current="true"] {
+  opacity: 1;
+  border-color: #e3cdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px #c2a5f14d, 0 8px 18px #0007;
+}
+
+#page-dots button[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #d6baf6;
+  pointer-events: none;
+}
+
+#page-dots button:focus-visible {
+  outline: 2px solid #d1b0ef;
+  outline-offset: 2px;
+}
+
+#page-dots button:disabled {
+  cursor: wait;
+  opacity: 0.88;
+}
+
+#page-dots button[aria-current="true"]:disabled {
+  opacity: 1;
+}
+
+.book-thumb-caption {
+  margin: 0;
+  text-align: center;
+  font-size: var(--type-label, 0.875rem);
+  line-height: 1.4;
+  color: #b8acc8;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-thumb-caption strong {
+  font-weight: 400;
+  color: #efe4ff;
+}
+
+.book-thumb-caption .book-thumb-sep {
+  margin-inline: 0.45em;
+  color: #776c89;
+}
+
+.book-thumb-caption .book-thumb-kind {
+  color: #9e91b2;
+}
+
+@media (max-width: 760px) {
+  .book-navigation {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 46px;
+    grid-template-areas:
+      "thumbs thumbs thumbs"
+      "prev caption next";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 12px;
+    padding-top: 16px;
+  }
+
+  .reading-position {
+    display: contents;
+  }
+
+  #page-dots {
+    grid-area: thumbs;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 4px 2px 8px;
+  }
+
+  #page-dots button {
+    flex: 0 0 76px;
+    max-width: 76px;
+  }
+
+  .book-navigation > #previous-page {
+    grid-area: prev;
+    width: 46px;
+    height: 46px;
+  }
+
+  .book-navigation > #next-page {
+    grid-area: next;
+    width: 46px;
+    height: 46px;
+  }
+
+  .book-thumb-caption {
+    grid-area: caption;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-thumb-caption .book-thumb-kind {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-dots button,
+  #page-dots button img {
+    transition: none;
+  }
+}
